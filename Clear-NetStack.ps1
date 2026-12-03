@@ -35,22 +35,23 @@
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\Clear-NetStack.ps1 -ResetFirewall -ResetHosts -Restart
 #>
-[CmdletBinding(SupportsShouldProcess = $true)]
 param(
     [switch]$ResetFirewall,
     [switch]$ResetHosts,
     [switch]$Restart,
-    [switch]$AllowRdpDisconnect
+    [switch]$AllowRdpDisconnect,
+    [switch]$WhatIf
 )
 
 $rawUrl = 'https://raw.githubusercontent.com/glassprincess/clear-netstack/main/Clear-NetStack.ps1'
 $principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     $extra = @()
-    foreach ($name in 'ResetFirewall', 'ResetHosts', 'Restart', 'AllowRdpDisconnect') {
-        if ($PSBoundParameters[$name]) { $extra += "-$name" }
-    }
-    if ($WhatIfPreference) { $extra += '-WhatIf' }
+    if ($ResetFirewall) { $extra += '-ResetFirewall' }
+    if ($ResetHosts) { $extra += '-ResetHosts' }
+    if ($Restart) { $extra += '-Restart' }
+    if ($AllowRdpDisconnect) { $extra += '-AllowRdpDisconnect' }
+    if ($WhatIf) { $extra += '-WhatIf' }
 
     if ($PSCommandPath) {
         $argLine = '-NoExit -NoProfile -ExecutionPolicy Bypass -File "{0}"' -f $PSCommandPath
@@ -105,7 +106,7 @@ function Invoke-Step {
         [Parameter(Mandatory)][string]$Title,
         [Parameter(Mandatory)][scriptblock]$Body
     )
-    if ($WhatIfPreference) {
+    if ($WhatIf) {
         Write-Host ''
         Write-Host "==> [WHATIF] $Title" -ForegroundColor Yellow
         return
