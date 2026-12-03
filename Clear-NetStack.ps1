@@ -79,8 +79,8 @@ $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $rootDir = Join-Path $env:ProgramData 'NetReset'
 $backupDir = Join-Path $rootDir "backup-$stamp"
 $logPath = Join-Path $rootDir "netreset-$stamp.log"
-New-Item -Path $rootDir -ItemType Directory -Force | Out-Null
-Start-Transcript -Path $logPath | Out-Null
+New-Item -Path $rootDir -ItemType Directory -Force -WhatIf:$false | Out-Null
+Start-Transcript -Path $logPath -WhatIf:$false | Out-Null
 Write-Warning 'Жёсткий сброс сети: статические IP/DNS/маршруты могут быть потеряны. Снимок конфигурации будет сохранён в бэкап.'
 
 function New-BackupDir {
