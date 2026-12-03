@@ -18,7 +18,9 @@ irm https://raw.githubusercontent.com/glassprincess/clear-netstack/main/Clear-Ne
 
 ## Запуск в один клик
 
-Скачайте репозиторий и запустите `Start.cmd` двойным кликом. UAC откроется сам.
+Скачайте репозиторий и запустите `Start.cmd` двойным кликом. UAC откроется сам. Флаги можно передать так: `Start.cmd -WhatIf`.
+
+Скрипт хранится в UTF-8 без BOM — иначе `irm | iex` спотыкается на BOM в начале строки. Поэтому локально запускайте его через `Start.cmd`, а не двойным кликом по `.ps1` в Windows PowerShell 5.1.
 
 ## Что делает
 
@@ -40,10 +42,10 @@ irm https://raw.githubusercontent.com/glassprincess/clear-netstack/main/Clear-Ne
 | `-AllowRdpDisconnect` | Разрешить release/renew в RDP-сессии |
 | `-WhatIf` | Показать план без выполнения |
 
-Флаги работают при запуске файла:
+Флаги работают при запуске через `Start.cmd`:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\Clear-NetStack.ps1 -WhatIf
+Start.cmd -WhatIf
 ```
 
 ## Логи и бэкапы
