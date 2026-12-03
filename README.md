@@ -8,7 +8,7 @@
 irm https://raw.githubusercontent.com/glassprincess/clear-netstack/main/Clear-NetStack.ps1 | iex
 ```
 
-Вставьте в PowerShell, нажмите Enter и подтвердите UAC. Скрипт продолжит работу в новом окне с правами администратора.
+Вставьте в PowerShell, нажмите Enter и подтвердите UAC. Дальше скрипт выполнится с правами администратора (при необходимости — в новом окне).
 
 ### Предпросмотр без изменений
 
